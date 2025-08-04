@@ -1,36 +1,23 @@
-import { Hono } from 'hono';
+// Core Hono framework
+import { Hono } from "hono";
 
-// Create the main Hono app
-const app = new Hono();
-
-
-
-
+// Routes for different API endpoints
+import { userRouter } from "./routes/user";
+import { blogRouter } from "./routes/blog";
 
 
+// This is the correct way to type the env variables in Hono
+// It tells TypeScript that the 'env' object will have these properties
+export const app = new Hono<{
+  Bindings: {
+    DATABASE_URL: string;
+    JWT_SECRET: string;
+  };
+}>();
 
+// Add your API routes
+app.route("/api/v1/user", userRouter);
+app.route("/api/v1/blog", blogRouter);
 
-app.post('/api/v1/signup', (c) => {
-	return c.text('signup route')
-})
-
-app.post('/api/v1/signin', (c) => {
-	return c.text('signin route')
-})
-
-app.get('/api/v1/blog/:id', (c) => {
-	const id = c.req.param('id')
-	console.log(id);
-	return c.text('get blog route')
-})
-
-app.post('/api/v1/blog', (c) => {
-
-	return c.text('signin route')
-})
-
-app.put('/api/v1/blog', (c) => {
-	return c.text('signin route')
-})
-
+// The 'export default app' is correct for Cloudflare Workers
 export default app;

@@ -1,14 +1,13 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "backend",
-  "main": "src/index.ts",
-  "compatibility_date": "2025-08-03",
+  "name": "medium",
+  "compatibility_date": "2023-12-01",
   "vars": {
-    "DATABASE_URL": "prisma+postgres://accelerate.prisma-data.net/?api_key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqd3RfaWQiOjEsInNlY3VyZV9rZXkiOiJza19qRVlNNzNSWEN0aEF4NXRWSHZYYnQiLCJhcGlfa2V5IjoiMDFLMVIxTUMyQlIzODU0NDRaQlowV0dLOUIiLCJ0ZW5hbnRfaWQiOiJlOTg1OTg5M2RjMDMwZTI4YjAxZjQzNDBjNGI1ZDZiNmZhYTU2M2M2ZGUyMzUwYmE5MzhmZTAzMjc3NDE0OThjIiwiaW50ZXJuYWxfc2VjcmV0IjoiMTcxZGEyNDMtMjg0Yy00ZGYxLWI2NjUtMmIxZTNjM2MyYWU1In0.mDckgs14B4N9fdUiqqQOlXzQ9qUcmu0ncsmsXl-5G5I" // This is where you add your connection string
-  }
-  // "compatibility_flags": [
-  //   "nodejs_compat"
-  // ],
+    "DATABASE_URL": "",
+    "JWT_SECRET": ""
+  },
+   "main": "src/index.ts"
+  
+  // Optional bindings, uncomment and configure as needed:
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",
@@ -23,16 +22,9 @@
   // ],
   // "d1_databases": [
   //   {
-  //     "binding": "MY_DB",
+  //     "binding": "DB",
   //     "database_name": "my-database",
   //     "database_id": ""
   //   }
-  // ],
-  // "ai": {
-  //   "binding": "AI"
-  // },
-  // "observability": {
-  //   "enabled": true,
-  //   "head_sampling_rate": 1
-  // }
+  // ]
 }
